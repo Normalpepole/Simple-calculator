@@ -1,0 +1,66 @@
+  <!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Simple Calculator</h1>
+
+<input id="num1" type="number" placeholder="Input 1">
+<input id="num2" type="number" placeholder="Input 2">
+<br>
+
+<button onclick="add()">+</button>
+<button onclick="subtract()">-</button>
+<button onclick="multiply()">×</button>
+<button onclick="divide()">÷</button>
+
+<h2 id="result">Result: </h2>
+
+<script>
+function add() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").textContent =
+        "Result: " + (a + b);
+}
+
+function subtract() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").textContent =
+        "Result: " + (a - b);
+}
+
+function multiply() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").textContent =
+        "Result: " + (a * b);
+}
+
+function divide() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").textContent =
+        "Result: " + (a / b);
+}
+</script>
+
+</body>
+</html>
