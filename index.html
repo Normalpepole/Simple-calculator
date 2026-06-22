@@ -1,65 +1,49 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Simple Calculator</title>
-    <style>
-        body {
-            background-color: black;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-        }
+  <title>DIGITAL CLOCK</title>
+  
+  <h1>DIGITAL CLOCK</h1>
+  
+<style>
+body {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 100px;
+    font-family: monospace;
+}
 
-        input, button {
-            padding: 10px;
-            margin: 5px;
-            font-size: 18px;
-        }
-    </style>
+#clock {
+    border: 20px solid white;
+    padding: 15px;
+    border-radius: 20px;
+}
+</style>
 </head>
 <body>
 
-<h1>Simple Calculator</h1>
 
-<input id="num1" type="number" placeholder="Input 1">
-<input id="num2" type="number" placeholder="Input 2">
-<br>
-
-<button onclick="add()">+</button>
-<button onclick="subtract()">-</button>
-<button onclick="multiply()">×</button>
-<button onclick="divide()">÷</button>
-
-<h2 id="result">Result: </h2>
+<div id="1">[00:00:00]</div>
 
 <script>
-function add() {
-    let a = Number(document.getElementById("num1").value);
-    let b = Number(document.getElementById("num2").value);
-    document.getElementById("result").textContent =
-        "Result: " + (a + b);
+function updateClock() {
+    const now = new Date();
+  
+    let hours = String(now.getHours()).padStart(2, "0");
+    let minutes = String(now.getMinutes()).padStart(2, "0");
+    let seconds = String(now.getSeconds()).padStart(2, "0");
+  
+    document.getElementById("1").textContent =
+        `${hours}:${minutes}:${seconds}`;
 }
 
-function subtract() {
-    let a = Number(document.getElementById("num1").value);
-    let b = Number(document.getElementById("num2").value);
-    document.getElementById("result").textContent =
-        "Result: " + (a - b);
-}
-
-function multiply() {
-    let a = Number(document.getElementById("num1").value);
-    let b = Number(document.getElementById("num2").value);
-    document.getElementById("result").textContent =
-        "Result: " + (a * b);
-}
-
-function divide() {
-    let a = Number(document.getElementById("num1").value);
-    let b = Number(document.getElementById("num2").value);
-    document.getElementById("result").textContent =
-        "Result: " + (a / b);
-}
+updateClock();
+setInterval(updateClock, 1000); 
+  
 </script>
 
 </body>
